@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ChessApp.UI (Unpackaged)": {
+      "commandName": "Project"
+    },
+    "ChessApp.UI (Package)": {
+      "commandName": "MsixPackage"
+    }
+  }
+}
