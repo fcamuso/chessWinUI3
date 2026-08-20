@@ -1,0 +1,21 @@
+Scrivi un PDR (Product Requirements Document) operativo per un'applicazione desktop di scacchi. Questo documento verrà fornito al coding agent "Antigravity" come specifica tecnica per avviare la scrittura del codice.
+
+REQUISITI FUNZIONALI DA IMPLEMENTARE:
+
+Umano vs Umano: Gestione completa della scacchiera in locale (validazione mosse legali, scacco, scacco matto).
+Gioco a tempo o senza tempo.
+Umano vs Computer: Integrazione dell'engine (es. Stockfish) con possibilità di selezionare il livello di difficoltà (calibrazione ELO).
+Modalità Studio: Possibilità di impostare liberamente la scacchiera (tramite caricamento FEN o UI) e attivare l'analisi in tempo reale dell'engine per valutare la posizione.
+Gestione Salvataggi: Sistema per salvare lo storico completo di una partita e ripristinarlo in seguito.
+
+FORMATO DI OUTPUT E REGOLE (TASSATIVE):
+Genera l'intera risposta in puro Markdown (.md), pronta per essere salvata in un file PDR.md.
+Usa uno stile estremamente telegrafico, elenchi puntati e blocchi di codice.
+NESSUN cenno storico, filosofico o discorsivo. Vai dritto alla struttura del codice.
+Applica in modo nativo lo stack che ti ho fornito nelle istruzioni di sistema: C# .NET, WinUI 3, Pattern MVVM (CommunityToolkit.Mvvm).
+STRUTTURA OBBLIGATORIA DEL DOCUMENTO:
+
+# Struttura della Solution .NET: Elenca ad albero i progetti (es. Core, UI, Services) e le relative dipendenze.
+# Modelli di Dominio: Usa blocchi di codice ```csharp per delineare le firme delle classi o struct principali (es. gestione Scacchiera, Mossa, formati FEN/PGN).
+# Interfacce di Servizio (Layer UCI e Persistenza): Usa blocchi ```csharp per le firme di interfacce chiave come IChessEngineService (con metodi chiari per avviare il processo, inviare comandi UCI, impostare l'ELO) e IGameRepository.
+# Layer UI (WinUI 3 & MVVM): Crea una mappatura schematica (elenco puntato) che associ le View principali in XAML (es. MainPage, BoardControl) ai rispettivi ViewModel, indicando brevemente le dipendenze iniettate.
